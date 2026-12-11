@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "density matrix $\\rho\\in\\mathbb{C}^{4\\times4}$",
+      "id": "density-domain",
+      "lean_fragment": "∀ ρ : Matrix (Fin 4) (Fin 4) ℂ,\n      ρ.PosSemidef →\n      ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density-conditions",
+      "lean_fragment": "ρ.PosSemidef →\n      ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every unitary $U\\in\\mathbb{C}^{4\\times4}$ there is a finite family $v_1,\\ldots,v_m\\in\\mathbb{C}^4$",
+      "id": "unitary-orbit",
+      "lean_fragment": "(∀ U ∈ Matrix.unitaryGroup (Fin 4) ℂ,\n        ∃ (m : ℕ) (v : Fin m → Fin 4 → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vector has at most two nonzero coordinates in the standard basis and may have any norm.",
+      "id": "sparse-summands",
+      "lean_fragment": "(∀ j : Fin m, (Finset.univ.filter fun i => v j i ≠ 0).card ≤ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $U\\rho U^*=\\sum_{j=1}^m v_jv_j^*$.",
+      "id": "outer-product-equality",
+      "lean_fragment": "U * ρ * star U = ∑ j : Fin m, Matrix.vecMulVec (v j) (star (v j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every absolutely $2$-incoherent density matrix $\\rho\\in\\mathbb{C}^{4\\times4}$ satisfy $\\operatorname{Tr}(\\rho^2)\\leq \\tfrac{1}{3}$? The purity $\\operatorname{Tr}(\\rho^2)$ equals the sum of the squares of the eigenvalues of $\\rho$, counted with multiplicity.",
+      "id": "purity-necessity",
+      "lean_fragment": "U * ρ * star U = ∑ j : Fin m, Matrix.vecMulVec (v j) (star (v j))) →\n      (ρ * ρ).trace.re ≤ (1 : ℝ) / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-604f9e10247cc1f0297595fa20a327c1a0e15e44",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks whether any four-dimensional density matrix that remains two-incoherent under every unitary conjugation must have purity at most one third. An answer would settle the four-dimensional instance explicitly identified in the paper.",
+      "credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira and Sarah Plosker pose the question in the first two sentences of the third bullet in Section Five. Their Theorem Seven proves sufficiency and proves necessity in dimensions two and three.",
+      "motivation": "Theorem Seven gives a way to recognize absolute two-incoherence from purity. In dimension four, deciding whether that bound is necessary determines whether this purity test is an exact criterion.",
+      "statement": "Does every absolutely $2$-incoherent density matrix $\\rho\\in\\mathbb{C}^{4\\times4}$ satisfy $\\operatorname{Tr}(\\rho^2)\\leq \\tfrac{1}{3}$? The purity $\\operatorname{Tr}(\\rho^2)$ equals the sum of the squares of the eigenvalues of $\\rho$, counted with multiplicity.",
+      "title": "Is the purity bound for absolute two-incoherence necessary in dimension four?"
+    },
+    "zh": {
+      "contribution": "形式化目标询问每个在所有酉共轭下仍然二非相干的四维密度矩阵，其纯度是否至多为三分之一。回答这一命题即可解决论文明确点名的四维情形。",
+      "credit": "Nathaniel Johnston、Shirin Moein、Rajesh Pereira 与 Sarah Plosker 在论文第五节第三项的前两句提出问题。他们的定理七证明了充分性，并证明了二维和三维的必要性。",
+      "motivation": "定理七给出了通过纯度判定绝对二非相干性的一个条件。确定该上界在四维是否必要，就能判断这个纯度判据在四维是否充分且必要。",
+      "statement": "每个绝对 $2$-非相干的密度矩阵 $\\rho\\in\\mathbb{C}^{4\\times4}$ 是否都满足 $\\operatorname{Tr}(\\rho^2)\\leq \\tfrac{1}{3}$？纯度 $\\operatorname{Tr}(\\rho^2)$ 等于 $\\rho$ 的特征值按重数计的平方和。",
+      "title": "四维绝对二非相干态的纯度上界是否必要？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042241-F8FD-AbsoluteTwoIncoherencePurityInDimensionFour",
+  "review_scope": {
+    "boundary_cases": "The positive semidefinite condition permits singular matrices, support size is at most two, and the purity bound includes equality. A trace-one state and its unitary conjugates cannot be represented by an empty sum.",
+    "correspondence": {
+      "conclusion": "The target asks for the real trace of the square of the state to be at most one third. For a Hermitian state this trace is real and equals the sum of its squared eigenvalues, with multiplicity.",
+      "correspondence": "The matrix index type sets the dimension, the density conditions precede the unitary quantifier, and the length and vectors of the outer-product decomposition are existentially chosen inside that quantifier. The final implication is the necessary direction asked in Section Five.",
+      "definitions": "Pages three and ten define a density matrix as positive semidefinite with trace one and define absolute two-incoherence by a sparse outer-product decomposition for every unitary conjugate.",
+      "hypotheses": "The target assumes a complex four-by-four density matrix and a finite decomposition for each complex four-by-four unitary, with at most two standard-basis coordinates in the support of each summand vector.",
+      "reviewer": "site-review-Pz1JU26qiesHA3g_eCcVG7n71CbRvX9Lbw5Z6BqnaJ4",
+      "scope": "The target covers the explicitly named dimension-four case at incoherence order two. The all-dimensions question has a separate registration, to which the five-dimensional upstream refutation applies.",
+      "source_statement": "On page seventeen, the first two sentences of the third bullet in Section Five explicitly ask whether the purity bound of Theorem Seven is necessary in dimension four or higher. This registration takes dimension four."
+    },
+    "dependencies": "The original source supplies the definitions and the open necessary direction on pages three, ten, fourteen and seventeen. Spectral decomposition identifies purity with the real trace of the square, and the Lean target uses Mathlib matrix operations.",
+    "domains": "The matrix entries and vector coordinates are complex, the decomposition length is natural, the support size is compared as a natural number, and the purity inequality is over the reals.",
+    "nonvacuity": "The identity divided by four remains fixed under unitary conjugation. Its four one-coordinate vectors, each with nonzero coordinate one half, give an admissible decomposition and its purity is one quarter.",
+    "preparer": "site-publication-604f9e10247cc1f0297595fa20a327c1a0e15e44",
+    "reviewer": "site-review-Pz1JU26qiesHA3g_eCcVG7n71CbRvX9Lbw5Z6BqnaJ4",
+    "source_sha256": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c",
+    "target_digest": "197e55dfa3e7935909b094d7fe4019ae781ae8e12c1858614f17316a2f2a21b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Shirin Moein",
+      "Rajesh Pereira",
+      "Sarah Plosker"
+    ],
+    "locator": "Section 5, the first two sentences of the third bullet, printed and PDF page 17. The authors ask whether the bound in Theorem 7 is necessary in dimension four or higher. This question is the dimension-four case. The bound appears in Section 4.1, Theorem 7, page 14.",
+    "path": "README.md",
+    "prior_credit": "Johnston, Moein, Pereira and Plosker prove the sufficient direction in Theorem 7 and also establish necessity in dimensions two and three. The authors ask about dimension four and higher in Section 5.",
+    "revision": "604f9e10247cc1f0297595fa20a327c1a0e15e44",
+    "sha256": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c"
+  },
+  "source_digest": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c",
+  "sources": {
+    "README.md": {
+      "sha256": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ ρ : Matrix (Fin 4) (Fin 4) ℂ,\n      ρ.PosSemidef →\n      ρ.trace = 1 →\n      (∀ U ∈ Matrix.unitaryGroup (Fin 4) ℂ,\n        ∃ (m : ℕ) (v : Fin m → Fin 4 → ℂ),\n          (∀ j : Fin m, (Finset.univ.filter fun i => v j i ≠ 0).card ≤ 2) ∧\n          U * ρ * star U = ∑ j : Fin m, Matrix.vecMulVec (v j) (star (v j))) →\n      (ρ * ρ).trace.re ≤ (1 : ℝ) / 3\n",
+    "state": "preparing",
+    "target_digest": "197e55dfa3e7935909b094d7fe4019ae781ae8e12c1858614f17316a2f2a21b4"
+  },
+  "target_id": "proposition"
+}

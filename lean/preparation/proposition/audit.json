@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain allows zero eigenvalues. In particular a positive semidefinite state may have rank below four.",
+      "clause": "density-domain",
+      "conclusion": "The universal necessary bound is asserted for the density matrices satisfying the ensuing unitary orbit condition.",
+      "definitions": "The two copies of Fin four index rows and columns. PosSemidef includes the Hermitian condition. The matrix trace is specified to be one.",
+      "dependencies": "The conventions and density matrix definition are on page three in Section Two, and the target uses Mathlib matrix and trace notation.",
+      "hypotheses": "Both positive semidefiniteness and trace one are required before the absolute incoherence hypothesis is used.",
+      "nonvacuity": "The maximally mixed state in dimension four is positive semidefinite and has trace one, so the density assumptions have a witness.",
+      "quantifiers": "Every complex four-by-four matrix is quantified, and the density conditions restrict the implication to states.",
+      "scope_and_credit": "The use of dimension four follows the first two sentences of the third bullet in Section Five by Johnston, Moein, Pereira and Plosker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization excludes the zero matrix and permits nonzero trace-one matrices with a zero eigenvalue.",
+      "clause": "density-conditions",
+      "conclusion": "The conditions define the class of density matrices on which the necessity question is posed.",
+      "definitions": "Positive semidefiniteness is the Mathlib predicate for a Hermitian positive semidefinite matrix. Trace is the sum of the diagonal entries.",
+      "dependencies": "Section Two, page three, gives the positive semidefinite trace-one definition used by Theorem Seven and Definition Three.",
+      "hypotheses": "The normalization is equality to one over the complex field. It is equivalent to real trace one for these Hermitian matrices.",
+      "nonvacuity": "A diagonal matrix with all four diagonal entries equal to one quarter satisfies both conditions.",
+      "quantifiers": "The two conditions are imposed on the same matrix under the outer universal quantifier.",
+      "scope_and_credit": "This is the original paper's density matrix convention, specialized to the explicitly named four-dimensional case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is one of the tested unitary matrices, and the universal condition also applies when the state is singular.",
+      "clause": "unitary-orbit",
+      "conclusion": "The complete universal conjugation condition is the antecedent of the purity inequality.",
+      "definitions": "Mathlib's unitary group supplies exactly the required unitary condition. The conjugate transpose is the star operation for these matrices.",
+      "dependencies": "Section Four on page ten, Definition Three, requires all unitary conjugates to be incoherent. The four-dimensional vectors have the indicated finite index types.",
+      "hypotheses": "For each unitary matrix the density state after conjugation must admit the sparse decomposition given in the remaining hypothesis.",
+      "nonvacuity": "Every unitary conjugate of the identity divided by four is itself the same state and has a one-coordinate decomposition.",
+      "quantifiers": "Every complex four-by-four unitary is covered. The length and vectors may be chosen separately for each unitary.",
+      "scope_and_credit": "The quantifier order is the paper authors' definition specialized to dimension four and incoherence order two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A summand may have zero, one or two nonzero coordinates. The bound also admits distinct vectors with the same support.",
+      "clause": "sparse-summands",
+      "conclusion": "The all-summands support condition identifies a two-incoherent decomposition when the outer-product equality also holds.",
+      "definitions": "Filtering the four coordinate indices for nonzero entries and counting them gives the size of standard-basis support.",
+      "dependencies": "Section Two point One on page three defines incoherence by sparse vectors that are not presumed normalized.",
+      "hypotheses": "Each support contains at most two coordinates. The condition places no requirement on the norm of the vector.",
+      "nonvacuity": "Scaling each standard-basis vector by one half yields four vectors supported on one coordinate each.",
+      "quantifiers": "Every summand index of the chosen finite family is checked independently for its support-size bound.",
+      "scope_and_credit": "The numeral two is the incoherence order of Theorem Seven and the third bullet, with supports taken in the standard basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite index type admits zero as a formal length, but a unitary conjugate of a trace-one density matrix has trace one and cannot equal the empty sum.",
+      "clause": "outer-product-equality",
+      "conclusion": "The equality together with the support condition formalizes two-incoherence for the current conjugate.",
+      "definitions": "Matrix star gives the conjugate transpose of the unitary. The vector star is coordinatewise conjugation, so the matrix of pairwise products is the stated outer product.",
+      "dependencies": "The outer-product formula is in Section Two point One and the all-unitary conjugation requirement is in Definition Three.",
+      "hypotheses": "The finite sum must be exactly the conjugated density matrix, and every summand must satisfy the support condition.",
+      "nonvacuity": "The four rank-one outer products of the scaled coordinate vectors sum to one quarter of the identity.",
+      "quantifiers": "For each tested unitary there is a finite family, and the equality sums all vectors of that family.",
+      "scope_and_credit": "The paper defines incoherence with the same finite sparse decomposition after conjugation, here read for complex dimension four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality. A diagonal state with three copies of one third and one zero eigenvalue reaches that bound and is covered by the sufficiency theorem.",
+      "clause": "purity-necessity",
+      "conclusion": "The purity is at most one third, the value of the reciprocal of dimension minus one in dimension four.",
+      "definitions": "Squaring a Hermitian matrix squares its real eigenvalues, and the trace is their sum with multiplicity, so its real part is the purity used in the paper.",
+      "dependencies": "The Hermitian spectral theorem yields the trace identity. Theorem Seven gives the numeric bound, and Section Five asks for its necessary direction.",
+      "hypotheses": "Positive semidefiniteness, trace one and absolute two-incoherence are all premises of the implication.",
+      "nonvacuity": "The maximally mixed state satisfies the hypotheses and has purity one quarter. The equality case is also attainable among the absolutely two-incoherent states.",
+      "quantifiers": "The conclusion is required for each four-by-four state once its density and all-unitary decomposition hypotheses hold.",
+      "scope_and_credit": "The four authors of the original paper prove sufficiency and the low-dimensional converse. They leave necessity in dimension four as an explicit question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d1fe0f28858d2999219177db6fda146d389168cd2a07f601585dc12ed1fb0d3",
+  "repository": "lean4human/L4H-20261211-042241-F8FD-AbsoluteTwoIncoherencePurityInDimensionFour",
+  "reviewer_operation": "site-review-Pz1JU26qiesHA3g_eCcVG7n71CbRvX9Lbw5Z6BqnaJ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first two sentences of the third bullet on page seventeen explicitly ask for the converse of Theorem Seven in dimension four or higher. In the named four-dimensional case, pages three and ten give all density and incoherence hypotheses and page fourteen gives the bound. The clauses account for the complex matrix domain, positive semidefiniteness and trace one, all unitaries, the unitary-dependent finite family, the support bound and exact outer-product equality, and the real squared-trace conclusion. The trace of the square agrees with the eigenvalue-square sum by Hermitian spectral decomposition. The implication preserves the direction asked by the authors and includes equality.",
+  "source_digest": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c",
+  "target_id": "proposition"
+}
