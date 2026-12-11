@@ -24,6 +24,30 @@
           "value": "若答案为是，纯度上界就能在四维中仅凭谱精确判定绝对二非相干性。若答案为否，则存在纯度严格大于三分之一的四维绝对二非相干态。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive semidefinite condition permits singular matrices, support size is at most two, and the purity bound includes equality. A trace-one state and its unitary conjugates cannot be represented by an empty sum.",
+        "correspondence": {
+          "conclusion": "The target asks for the real trace of the square of the state to be at most one third. For a Hermitian state this trace is real and equals the sum of its squared eigenvalues, with multiplicity.",
+          "correspondence": "The matrix index type sets the dimension, the density conditions precede the unitary quantifier, and the length and vectors of the outer-product decomposition are existentially chosen inside that quantifier. The final implication is the necessary direction asked in Section Five.",
+          "definitions": "Pages three and ten define a density matrix as positive semidefinite with trace one and define absolute two-incoherence by a sparse outer-product decomposition for every unitary conjugate.",
+          "hypotheses": "The target assumes a complex four-by-four density matrix and a finite decomposition for each complex four-by-four unitary, with at most two standard-basis coordinates in the support of each summand vector.",
+          "reviewer": "site-review-Pz1JU26qiesHA3g_eCcVG7n71CbRvX9Lbw5Z6BqnaJ4",
+          "scope": "The target covers the explicitly named dimension-four case at incoherence order two. The all-dimensions question has a separate registration, to which the five-dimensional upstream refutation applies.",
+          "source_statement": "On page seventeen, the first two sentences of the third bullet in Section Five explicitly ask whether the purity bound of Theorem Seven is necessary in dimension four or higher. This registration takes dimension four."
+        },
+        "dependencies": "The original source supplies the definitions and the open necessary direction on pages three, ten, fourteen and seventeen. Spectral decomposition identifies purity with the real trace of the square, and the Lean target uses Mathlib matrix operations.",
+        "domains": "The matrix entries and vector coordinates are complex, the decomposition length is natural, the support size is compared as a natural number, and the purity inequality is over the reals.",
+        "evidence": {
+          "audit_sha256": "18e2ee317a3744ae84fa1ae2dc7c05c9ae7ace4ce1978c334d16b2b6f142617f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d1fe0f28858d2999219177db6fda146d389168cd2a07f601585dc12ed1fb0d3"
+        },
+        "nonvacuity": "The identity divided by four remains fixed under unitary conjugation. Its four one-coordinate vectors, each with nonzero coordinate one half, give an admissible decomposition and its purity is one quarter.",
+        "preparer": "site-publication-604f9e10247cc1f0297595fa20a327c1a0e15e44",
+        "reviewer": "site-review-Pz1JU26qiesHA3g_eCcVG7n71CbRvX9Lbw5Z6BqnaJ4",
+        "source_sha256": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c",
+        "target_digest": "197e55dfa3e7935909b094d7fe4019ae781ae8e12c1858614f17316a2f2a21b4"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -37,7 +61,7 @@
         "revision": "604f9e10247cc1f0297595fa20a327c1a0e15e44",
         "sha256": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "197e55dfa3e7935909b094d7fe4019ae781ae8e12c1858614f17316a2f2a21b4"
     }
   }
