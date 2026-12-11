@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042241-F8FD-AbsoluteTwoIncoherencePurityInDimensionFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every absolutely $2$-incoherent density matrix $\\rho\\in\\mathbb{C}^{4\\times4}$ satisfy $\\operatorname{Tr}(\\rho^2)\\leq \\tfrac{1}{3}$? The purity $\\operatorname{Tr}(\\rho^2)$ equals the sum of the squares of the eigenvalues of $\\rho$, counted with multiplicity.",
+          "title": "Is the purity bound for absolute two-incoherence necessary in dimension four?",
+          "value": "An affirmative answer would make the purity bound an exact spectral criterion for absolute two-incoherence in dimension four. A negative answer would give a four-dimensional absolutely two-incoherent state with purity greater than one third."
+        },
+        "zh": {
+          "statement": "每个绝对 $2$-非相干的密度矩阵 $\\rho\\in\\mathbb{C}^{4\\times4}$ 是否都满足 $\\operatorname{Tr}(\\rho^2)\\leq \\tfrac{1}{3}$？纯度 $\\operatorname{Tr}(\\rho^2)$ 等于 $\\rho$ 的特征值按重数计的平方和。",
+          "title": "四维绝对二非相干态的纯度上界是否必要？",
+          "value": "若答案为是，纯度上界就能在四维中仅凭谱精确判定绝对二非相干性。若答案为否，则存在纯度严格大于三分之一的四维绝对二非相干态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathaniel Johnston",
+          "Shirin Moein",
+          "Rajesh Pereira",
+          "Sarah Plosker"
+        ],
+        "locator": "Section 5, the first two sentences of the third bullet, printed and PDF page 17. The authors ask whether the bound in Theorem 7 is necessary in dimension four or higher. This question is the dimension-four case. The bound appears in Section 4.1, Theorem 7, page 14.",
+        "path": "README.md",
+        "prior_credit": "Johnston, Moein, Pereira and Plosker prove the sufficient direction in Theorem 7 and also establish necessity in dimensions two and three. The authors ask about dimension four and higher in Section 5.",
+        "revision": "604f9e10247cc1f0297595fa20a327c1a0e15e44",
+        "sha256": "47dca23600997fdb1048424f2756cf83d3c72433166ba6ff477a15f868d2655c"
+      },
+      "state": "preparing",
+      "target_digest": "197e55dfa3e7935909b094d7fe4019ae781ae8e12c1858614f17316a2f2a21b4"
+    }
+  }
 }
